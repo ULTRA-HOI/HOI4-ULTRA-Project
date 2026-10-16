@@ -69,6 +69,76 @@ on_actions = {
 			}
 		}
 
+		#JAPAN - Launch event that notifies about Kodoha coup and advisor protection if 1936 start date, as well as the 1936 election
+		effect = {
+			
+			IF = {
+				limit = {
+					date < "1936.2.2"
+				}
+				JAP = {
+					# The Kodoha warning
+					country_event = {
+						id = SEA_japan_popup_events.10
+						days = 2
+					}	
+					# The 1936 General Election
+					country_event = {
+						id = SEA_japan_popup_events.14
+						days = 42
+					}	
+				}
+			}
+			
+		}
+
+		#MONGOLIA - Launch event that will lead to the Tauran incident and the border war against Manchukuo 
+		effect = {
+			
+			IF = {
+				limit = {
+					date < "1936.2.2"
+				}
+				MON = {
+					# Our Troops Move on Tauran 
+					country_event = {
+						id = SEA_border_incidents_events.1
+						days = 61 
+					}	
+				}
+			}
+			
+		}
+
+		#KOREA/JAPAN - Set up the resistance DMs 
+		effect = {
+
+			IF = {
+				limit = {
+					NOT = {
+						has_game_rule = {
+							rule = asia_colonization_status
+							option = ASIA_DECOLONIZED
+						}
+					}
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 1031
+							state = 1030
+							state = 1029
+							state = 1028
+							state = 527
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = KOR_resistance_against_colonial_rule_dm
+					}
+				}
+			}
+		}
+
 		#effect = {
 		#	every_country = {
 		#		limit = {
@@ -669,8 +739,65 @@ on_actions = {
 		}
 	}
 
+	# FROM is the country invited, THIS and ROOT are the faction leader.
+	on_offer_join_faction = {
+		effect = { # Adding the correct stuff for puppets for German Mitteleuropa stuff
+			IF = {
+				limit = {
+					ROOT = {
+						original_tag = JAP
+						OR = {
+							has_completed_focus = JAP_develop_the_yen_bloc
+							has_completed_focus = JAP_ministry_of_greater_east_asia
+						}
+					}
+				}
+
+				JAP_setup_faction_wide_aoe_effects_root = yes
+
+			}
+		}
+	}
+
+	#FROM is faction leader on join faction requests. THIS DOES NOT FIRE ON ADD_TO_FACTION EFFECT! USE ON_OFFER_JOIN_FACTION!
+	on_join_faction = { 
+		effect = { # Adding the correct stuff for puppets for Japanese GEACPS stuff
+			IF = {
+				limit = {
+					FROM = {
+						original_tag = JAP
+						OR = {
+							has_completed_focus = JAP_develop_the_yen_bloc
+							has_completed_focus = JAP_ministry_of_greater_east_asia
+						}
+					}
+				}
+
+				JAP_setup_faction_wide_aoe_effects_from = yes
+
+			}
+		}
+	}
+
 	# ROOT is the nation being puppeted, FROM is the overlord. 	OBS: Trigger the following commands whenever a country is puppeted in a peace conference only.
-	#on_puppet = {
+	on_puppet = {
+		effect = { # Adding the correct stuff for puppets for Japanese GEACPS stuff
+			IF = {
+				limit = {
+					FROM = {
+						original_tag = JAP
+						is_faction_leader = yes
+						OR = {
+							has_completed_focus = JAP_develop_the_yen_bloc
+							has_completed_focus = JAP_ministry_of_greater_east_asia
+						}
+					}
+				}
+
+				JAP_setup_faction_wide_aoe_effects_from = yes
+
+			}
+		}
 #
 	#	effect = {
 	#		if = {
@@ -766,7 +893,177 @@ on_actions = {
 	#			}
 	#		}
 	#	}
-	#}
+	}
+
+	# ROOT is the nation being released, FROM is the overlord. Trigger the following commands whenever puppeting through the occupied territories menu during peace time (or when releasing from non-core but owned territory).
+	on_release_as_puppet = {
+
+		effect = { # Adding the correct stuff for puppets for the Japanese GEACPS faction stuff
+			IF = {
+				limit = {
+					FROM = {
+						original_tag = JAP
+						is_faction_leader = yes
+						OR = {
+							has_completed_focus = JAP_develop_the_yen_bloc
+							has_completed_focus = JAP_ministry_of_greater_east_asia
+						}
+					}
+				}
+
+				JAP_setup_faction_wide_aoe_effects_from = yes
+
+			}
+		}
+
+	}
+
+	on_ruling_party_change = {
+		effect = {
+			IF = {
+				limit = {
+					ROOT = {
+						original_tag = JAP
+					}
+				}
+				
+				#NAVY MODIFIERS
+				IF = {
+					limit = {
+						has_government = fascism
+					}
+					IF =  {
+						limit = {
+							has_dynamic_modifier = { modifier = JAP_japanese_navy_dm }
+						}
+						remove_dynamic_modifier = {
+							modifier = JAP_japanese_navy_dm
+						}
+						add_dynamic_modifier = {
+							modifier = JAP_imperial_navy_dm
+						}
+					}
+				}
+				IF = {
+					limit = {
+						has_government = democratic
+					}
+					IF =  {
+						limit = {
+							has_dynamic_modifier = { modifier = JAP_imperial_navy_dm }
+						}
+						remove_dynamic_modifier = {
+							modifier = JAP_imperial_navy_dm
+						}
+						add_dynamic_modifier = {
+							modifier = JAP_japanese_navy_dm
+						}
+					}
+				}
+				IF = {
+					limit = {
+						has_government = neutrality
+					}
+					IF =  {
+						limit = {
+							has_dynamic_modifier = { modifier = JAP_japanese_navy_dm }
+						}
+						remove_dynamic_modifier = {
+							modifier = JAP_japanese_navy_dm
+						}
+						add_dynamic_modifier = {
+							modifier = JAP_imperial_navy_dm
+						}
+					}
+				}
+				IF = {
+					limit = {
+						has_government = communism
+					}
+					IF =  {
+						limit = {
+							has_dynamic_modifier = { modifier = JAP_imperial_navy_dm }
+						}
+						remove_dynamic_modifier = {
+							modifier = JAP_imperial_navy_dm
+						}
+						add_dynamic_modifier = {
+							modifier = JAP_japanese_navy_dm
+						}
+					}
+				}
+
+				#ARMY MODIFIERS
+				IF = {
+					limit = {
+						has_government = fascism
+					}
+					IF =  {
+						limit = {
+							has_dynamic_modifier = { modifier = JAP_national_army_dm }
+						}
+						remove_dynamic_modifier = {
+							modifier = JAP_national_army_dm
+						}
+						add_dynamic_modifier = {
+							modifier = JAP_imperial_army_dm
+						}
+					}
+				}
+				IF = {
+					limit = {
+						has_government = democratic
+					}
+					IF =  {
+						limit = {
+							has_dynamic_modifier = { modifier = JAP_imperial_army_dm }
+						}
+						remove_dynamic_modifier = {
+							modifier = JAP_imperial_army_dm
+						}
+						add_dynamic_modifier = {
+							modifier = JAP_national_army_dm
+						}
+					}
+				}
+				IF = {
+					limit = {
+						has_government = neutrality
+					}
+					IF =  {
+						limit = {
+							has_dynamic_modifier = { modifier = JAP_national_army_dm }
+						}
+						remove_dynamic_modifier = {
+							modifier = JAP_national_army_dm
+						}
+						add_dynamic_modifier = {
+							modifier = JAP_imperial_army_dm
+						}
+					}
+				}
+				IF = {
+					limit = {
+						has_government = communism
+					}
+					IF =  {
+						limit = {
+							has_dynamic_modifier = { modifier = JAP_imperial_army_dm }
+						}
+						remove_dynamic_modifier = {
+							modifier = JAP_imperial_army_dm
+						}
+						add_dynamic_modifier = {
+							modifier = JAP_national_army_dm
+						}
+					}
+				}
+
+			}
+
+		}
+
+	}
 
 	#ROOT = attacking side
 	#FROM = defending side
@@ -824,6 +1121,833 @@ on_actions = {
 		#}
 
 	#}
+
+	on_monthly_JAP = {
+		effect = {
+			if = { #The Imperial Factions are making demands
+				limit = { #there needs to be a strong enough faction for them to start demanding stuff
+					JAP_any_faction_is_tier_3_at_least = yes
+					JAP_imperial_influence_demands_ready = yes # Cooldown is done 
+					check_variable = { JAP_num_of_faction_demands < 2 } #Don't have more than 2 Demands on going at the same time
+				}
+				if = { #We need to keep track of how many Mils and Dockyards Japan has, so the Zaibatsu can demand more Civs
+					limit = {
+						has_war = no
+						NOT = { has_country_flag = JAP_zaibatsu_faction_demands_factories }
+						NOT = { has_active_mission = JAP_zaibatsu_faction_demands_factories }
+					}
+					set_variable = { JAP_combined_military_factories_and_dockyards = 0 }
+					add_to_variable = { JAP_combined_military_factories_and_dockyards = num_of_naval_factories }
+					add_to_variable = { JAP_combined_military_factories_and_dockyards = num_of_military_factories }
+					divide_variable = { JAP_combined_military_factories_and_dockyards = 2 }
+				}
+
+				random_list = {
+
+					#Army Demands
+					10 = { #Build Military Factories
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_army_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_country_flag = JAP_army_faction_demands_factories
+								num_of_military_factories > num_of_naval_factories
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_army_faction_is_tier_4 = yes
+						}
+						modifier = { 
+							factor = 2
+							num_of_military_factories < num_of_naval_factories
+						}
+						modifier = { 
+							factor = 2
+							has_war = yes
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_army_faction_demands_factories
+						country_event = { id = SEA_imperial_influence_events.110 days = 5 random_days = 10 }
+					}
+					10 = { #Appoint Chief of Army
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_army_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							amount_taken_ideas = {
+								amount > 0
+								slots = { army_chief }
+							}
+						}
+						modifier = { 
+							factor = 0
+							has_country_flag = JAP_army_faction_demands_chief_of_army
+						}
+						modifier = {
+							factor = 1.5
+							JAP_army_faction_is_tier_4 = yes
+						}
+						modifier = { 
+							factor = 2
+							has_war = yes
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_army_faction_demands_chief_of_army
+						country_event = { id = SEA_imperial_influence_events.120 days = 5 random_days = 10 }
+					}
+					10 = { #Change Conscription Laws
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_army_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_country_flag = JAP_military_demands_conscription_law_change
+								has_manpower > 249999
+								has_idea = scraping_the_barrel
+								has_war = no
+								AND = {
+									has_idea = all_adults_serve
+									surrender_progress > 0.15
+								}
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_army_faction_is_tier_4 = yes
+						}
+						modifier = {
+							factor = 1.5
+							NOT = {
+								has_idea = extensive_conscription
+								has_idea = service_by_requirement
+								has_idea = all_adults_serve
+								has_idea = scraping_the_barrel
+							}
+						}
+						modifier = {
+							factor = 0.5
+							has_idea = service_by_requirement
+							has_idea = all_adults_serve
+						}
+						modifier = {
+							factor = 3
+							OR = {
+								has_idea = disarmed_nation
+								has_idea = volunteer_only
+								has_idea = limited_conscription
+							}
+							has_war = yes
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_military_demands_conscription_law_change
+						country_event = { id = SEA_imperial_influence_events.130 days = 5 random_days = 10 }
+					}
+					10 = { #Field more men
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_army_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							has_army_manpower = {
+								size > 2000000
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_army_faction_is_tier_4 = yes
+						}
+						modifier = { 
+							factor = 1.5
+							has_army_manpower = {
+								size < 750000
+							}
+						}
+						modifier = { 
+							factor = 2
+							has_war_with_major = yes
+						}
+						modifier = { 
+							factor = 0
+							has_country_flag = JAP_army_faction_demands_more_fielded_men 
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_army_faction_demands_more_fielded_men
+						country_event = { id = SEA_imperial_influence_events.140 days = 5 random_days = 10 }
+					}
+					10 = { #More Trucks
+						modifier = { #Army can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_army_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_country_flag = JAP_army_faction_demands_trucks
+								has_equipment = {
+									motorized_equipment > 149
+								}
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_army_faction_is_tier_4 = yes
+						}
+						modifier = {
+							factor = 1.5
+							has_equipment = {
+								motorized_equipment < 100
+							}
+						}
+						modifier = { 
+							factor = 2
+							has_war = yes
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_army_faction_demands_trucks
+						country_event = { id =  SEA_imperial_influence_events.150 days = 5 random_days = 10 }
+					}
+					10 = { #More Tanks
+						modifier = { #Army can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_army_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							NOT = { has_completed_focus = JAP_rethink_armor_doctrine }
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_country_flag = JAP_army_faction_demands_tanks
+								AND = {
+									NOT = { has_tech = basic_medium_tank_chassis }
+									has_equipment = {
+										light_tank_chassis > 949
+									}
+								}
+								AND = {
+									has_tech = basic_medium_tank_chassis
+									has_equipment = {
+										medium_tank_chassis > 249
+									}
+								}
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_army_faction_is_tier_4 = yes
+						}
+						modifier = {
+							factor = 1.5
+							OR = {
+								AND = {
+									NOT = { has_tech = basic_medium_tank_chassis }
+									has_equipment = {
+										light_tank_chassis < 501
+									}
+								}
+								AND = {
+									has_tech = basic_medium_tank_chassis
+									has_equipment = {
+										medium_tank_chassis < 251
+									}
+								}
+							}
+						}
+						modifier = { 
+							factor = 1.5
+							has_war = yes
+						}
+						modifier = { 
+							factor = 1.75
+							has_war_with = SOV
+						}
+						modifier = { 
+							factor = 1.5
+							has_war_with = USA
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_army_faction_demands_tanks
+						country_event = { id = SEA_imperial_influence_events.160 days = 5 random_days = 10 }
+					}
+					10 = { #More Artillery
+						modifier = { #Army can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_army_faction_is_tier_3_at_least = no
+						}
+						modifier = { # Army is less likely to ask this if you haven't specced into arty stuff yet 
+							factor = 0.5
+							NOT = { has_completed_focus = JAP_adopt_new_assault_doctrine }
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_country_flag = JAP_army_faction_demands_artillery
+								has_equipment = {
+									artillery_equipment > 199
+								}
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_army_faction_is_tier_4 = yes
+						}
+						modifier = {
+							factor = 1.5
+							has_equipment = {
+								artillery_equipment < 100
+							}
+						}
+						modifier = { 
+							factor = 2
+							has_war = yes
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_army_faction_demands_artillery
+						country_event = { id = SEA_imperial_influence_events.161 days = 5 random_days = 10 }
+					}
+
+					#Navy Demands
+					10 = { #Build Dockyards
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_naval_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_country_flag = JAP_army_faction_demands_dockyards
+								num_of_naval_factories > num_of_military_factories
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_naval_faction_is_tier_4 = yes
+						}
+						modifier = { 
+							factor = 2
+							num_of_naval_factories < num_of_military_factories
+						}
+						modifier = { 
+							factor = 1.5
+							has_war = yes
+						}
+						modifier = { 
+							factor = 2
+							has_war_with = USA
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_army_faction_demands_dockyards
+						country_event = { id = SEA_imperial_influence_events.210 days = 5 random_days = 10 }
+					}
+					10 = { #Appoint Chief of Navy
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_naval_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							amount_taken_ideas = {
+								amount > 0
+								slots = { navy_chief }
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_naval_faction_is_tier_4 = yes
+						}
+						modifier = { 
+							factor = 2
+							has_war = yes
+						}
+						modifier = { 
+							factor = 0
+							has_country_flag = JAP_naval_faction_demands_chief_of_navy_flag 
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_naval_faction_demands_chief_of_navy_flag
+						country_event = { id = SEA_imperial_influence_events.220 days = 5 random_days = 10 }
+					}
+					10 = { #Change Conscription Laws
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_naval_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_country_flag = JAP_military_demands_conscription_law_change
+								has_manpower > 249999
+								has_idea = scraping_the_barrel
+								has_war = no
+								AND = {
+									has_idea = all_adults_serve
+									surrender_progress > 0.15
+								}
+							}
+						}
+						modifier = {
+							factor = 1.5
+							JAP_naval_faction_is_tier_4 = yes
+						}
+						modifier = {
+							factor = 1.5
+							NOT = {
+								has_idea = extensive_conscription
+								has_idea = service_by_requirement
+								has_idea = all_adults_serve
+								has_idea = scraping_the_barrel
+							}
+						}
+						modifier = {
+							factor = 0.5
+							has_idea = service_by_requirement
+							has_idea = all_adults_serve
+						}
+						modifier = {
+							factor = 2
+							OR = {
+								has_idea = disarmed_nation
+								has_idea = volunteer_only
+								has_idea = limited_conscription
+							}
+							has_war = yes
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_military_demands_conscription_law_change
+						country_event = { id = SEA_imperial_influence_events.230 days = 5 random_days = 10 }
+					}
+					10 = { #Build Carriers
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_naval_faction_is_tier_3_at_least = no
+						}
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = {	has_completed_focus = JAP_focus_on_aircraft_carriers }
+								has_country_flag = JAP_naval_faction_demands_carriers
+								has_navy_size = {
+									archetype = nrm_ship_hull_carrier
+									size > 7
+								}
+								date < 1937.11.1
+							}
+						}
+						modifier = {
+							factor = 100
+							has_navy_size = {
+								archetype = nrm_ship_hull_carrier
+								size < 8
+							}
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_naval_faction_demands_carriers
+						country_event = { id = SEA_imperial_influence_events.240 days = 5 random_days = 10 }
+					}
+					10 = { #Build Carriers and Battleships
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_naval_faction_is_tier_3_at_least = no
+						}
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = {	has_completed_focus = JAP_balanced_naval_approach }
+								has_country_flag = JAP_naval_faction_demands_carriers
+								has_country_flag = JAP_naval_faction_demands_battleships
+								AND = {
+									has_navy_size = {
+										archetype = nrm_ship_hull_carrier
+										size > 5
+									}
+									has_navy_size = {
+										archetype = nrm_ship_hull_capital
+										size > 11
+									}
+								}
+								date < 1937.11.1
+							}
+						}
+						modifier = {
+							factor = 100
+							has_navy_size = {
+								archetype = nrm_ship_hull_carrier 
+								size < 6
+							}
+							has_navy_size = {
+								archetype = nrm_ship_hull_capital
+								size < 12
+							}
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_naval_faction_demands_carriers
+						set_country_flag = JAP_naval_faction_demands_battleships
+						country_event = { id = SEA_imperial_influence_events.241 days = 5 random_days = 10 }
+					}
+					10 = { #Build Battleships
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_naval_faction_is_tier_3_at_least = no
+						}
+						modifier = {
+							factor = 0
+							OR = {
+								NOT = {	has_completed_focus = JAP_sea_battleship_initiative }
+								has_country_flag = JAP_naval_faction_demands_carriers
+								has_country_flag = JAP_naval_faction_demands_battleships
+								has_navy_size = {
+									archetype = nrm_ship_hull_capital
+									size > 13
+								}
+								date < 1937.11.1
+							}
+						}
+						modifier = {
+							factor = 100
+							has_navy_size = {
+								archetype = nrm_ship_hull_capital
+								size < 14
+							}
+						}
+				
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_naval_faction_demands_battleships
+						country_event = { id = SEA_imperial_influence_events.242 days = 5 random_days = 10 }
+					}
+
+					#Zaibatsu Demands
+					10 = { #Build Civilian Factories
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_zaibatsu_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_war = yes
+								has_country_flag = JAP_zaibatsu_faction_demands_factories
+								num_of_civilian_factories > JAP_combined_military_factories_and_dockyards
+							}
+						}
+						modifier = {
+							factor = 1.5
+							has_idea = JAP_zaibatsu_faction_tier_4
+						}
+						modifier = { 
+							factor = 2
+							num_of_civilian_factories < JAP_combined_military_factories_and_dockyards
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_zaibatsu_faction_demands_factories
+						country_event = { id = SEA_imperial_influence_events.310 days = 5 random_days = 10 }
+					}
+					10 = { #Appoint Industrial Advisor
+						modifier = { #Zaibatsus can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_zaibatsu_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								JAP_yosuke_matsuoka = {
+									is_political_advisor = yes
+								}
+								JAP_koyata_iwasaki = {
+									is_political_advisor = yes
+								}
+								JAP_chikuhei_nakajima = {
+									is_political_advisor = yes
+								}
+								JAP_yoshisuke_aikawa = {
+									is_political_advisor = yes
+								}
+								JAP_kenjiro_matsumoto = {
+									is_political_advisor = yes
+								}
+							}
+						}
+						modifier = {
+							factor = 1.5
+							has_idea = JAP_zaibatsu_faction_tier_4
+						}
+						modifier = { 
+							factor = 2
+							date > 1940.1.1
+							amount_taken_ideas = {
+								amount < 3
+								slots = { political_advisor }
+							}
+						}
+						modifier = { 
+							factor = 0
+							has_country_flag = JAP_zaibatsu_faction_demands_industrial_advisor_flag 
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_zaibatsu_faction_demands_industrial_advisor_flag
+						country_event = { id = SEA_imperial_influence_events.320 days = 5 random_days = 10 }
+					}
+					10 = { #Change Trade Laws
+						modifier = { #Zaibatsus can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_zaibatsu_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_idea = civilian_economy
+								has_war = yes
+							}
+						}
+						modifier = {
+							factor = 1.5
+							has_idea = JAP_zaibatsu_faction_tier_4
+						}
+						modifier = {
+							factor = 2
+							NOT = {
+								has_idea = free_trade
+								has_idea = export_focus
+							}
+						}
+						modifier = { 
+							factor = 0
+							has_country_flag = JAP_zaibatsu_faction_demands_trade_law_change 
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_zaibatsu_faction_demands_trade_law_change
+						country_event = { id = SEA_imperial_influence_events.330 days = 5 random_days = 10 }
+					}
+					10 = { #Hire Industrial Company
+						modifier = { #Zaibatsus can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_zaibatsu_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_country_flag = JAP_zaibatsu_faction_demands_industrial_company
+								has_idea = sumitomo
+								has_idea = mitsubishi_civilian
+								has_idea = mitsui_bank
+								has_idea = yasuda_zaibatsu
+							}
+						}
+						modifier = {
+							factor = 1.5
+							has_idea = JAP_zaibatsu_faction_tier_4
+						}
+						modifier = { 
+							factor = 2
+							date > 1938.1.1
+							amount_taken_ideas = {
+								amount < 1
+								slots = { industrial_concern }
+							}
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_zaibatsu_faction_demands_industrial_company
+						country_event = { id = SEA_imperial_influence_events.340 days = 5 random_days = 10 }
+					}
+
+					#Government Demands
+					10 = { #Appoint Civilian Advisor
+						modifier = { #Navy can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_government_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							amount_taken_ideas = {
+								amount > 2
+								slots = { political_advisor }
+							}
+						}
+						modifier = {
+							factor = 1.5
+							has_idea = JAP_government_faction_tier_4
+						}
+						modifier = { 
+							factor = 2
+							date > 1941.1.1
+							amount_taken_ideas = {
+								amount < 3
+								slots = { political_advisor }
+							}
+						}
+						modifier = { 
+							factor = 0
+							has_country_flag = JAP_civic_faction_demands_civilian_advisor_appointment
+						}
+						
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_civic_faction_demands_civilian_advisor_appointment
+						country_event = { id = SEA_imperial_influence_events.420 days = 5 random_days = 10 }
+					}
+					10 = { #Change Trade Laws
+						modifier = { #Government can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_government_faction_is_tier_3_at_least = no
+						}
+						modifier = { 
+							factor = 0
+							OR = {
+								has_idea = free_trade
+								has_war = yes
+							}
+						}
+						modifier = {
+							factor = 1.5
+							has_idea = JAP_government_faction_tier_4
+						}
+						modifier = {
+							factor = 2
+							NOT = {
+								has_idea = free_trade
+								has_idea = export_focus
+							}
+						}
+						modifier = { 
+							factor = 0
+							has_country_flag = JAP_civic_faction_demands_trade_law_change_flag 
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_civic_faction_demands_trade_law_change_flag
+						country_event = { id = SEA_imperial_influence_events.430 days = 5 random_days = 10 }
+					}
+					10 = { #Limit the Army's Influence
+						modifier = { #Government can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_government_faction_is_tier_3_at_least = no
+						}
+						modifier = {
+							factor = 0
+							OR = {
+								has_country_flag = JAP_government_faction_demands_more_influence
+								JAP_army_faction_is_tier_3_at_least = no
+							}
+						}
+						modifier = {
+							factor = 2
+							has_idea = JAP_government_faction_tier_3
+							JAP_army_faction_is_tier_3 = yes
+						}
+						modifier = {
+							factor = 3
+							has_idea = JAP_government_faction_tier_3
+							JAP_army_faction_is_tier_4 = yes
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_government_faction_demands_more_influence
+						country_event = { id = SEA_imperial_influence_events.440 days = 5 random_days = 10 }
+					}
+					10 = { #Limit the Navy's Influence
+						modifier = { #Government can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_government_faction_is_tier_3_at_least = no
+						}
+						modifier = {
+							factor = 0
+							OR = {
+								has_country_flag = JAP_government_faction_demands_more_influence
+								JAP_naval_faction_is_tier_3_at_least = no
+							}
+						}
+						modifier = {
+							factor = 2
+							has_idea = JAP_government_faction_tier_3
+							JAP_naval_faction_is_tier_3 = yes
+						}
+						modifier = {
+							factor = 3
+							has_idea = JAP_government_faction_tier_3
+							JAP_naval_faction_is_tier_4 = yes
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_government_faction_demands_more_influence
+						country_event = { id = SEA_imperial_influence_events.450 days = 5 random_days = 10 }
+					}
+					10 = { #Limit the Zaibatus' Influence
+						modifier = { #Government can't make any demands if they don't have enough Influence
+							factor = 0
+							JAP_government_faction_is_tier_3_at_least = no
+						}
+						modifier = {
+							factor = 0
+							OR = {
+								has_country_flag = JAP_government_faction_demands_more_influence
+								JAP_zaibatsu_faction_is_tier_3_at_least = no
+							}
+						}
+						modifier = {
+							factor = 2
+							has_idea = JAP_government_faction_tier_3
+							has_idea = JAP_zaibatsu_faction_tier_3
+						}
+						modifier = {
+							factor = 3
+							has_idea = JAP_government_faction_tier_3
+							has_idea = JAP_zaibatsu_faction_tier_4
+						}
+
+						JAP_faction_demand_activation_effects = yes
+
+						set_country_flag = JAP_government_faction_demands_more_influence
+						country_event = { id = SEA_imperial_influence_events.460 days = 5 random_days = 10 }
+					}
+				}
+			}
+		}
+	}
 	
 	#on_monthly_CHI = {
 	#	effect = {
