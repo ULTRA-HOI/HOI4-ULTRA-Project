@@ -1383,17 +1383,29 @@ operations = {
 				}
 			}
 			GER = {
-				puppet = {
-					target = IRQ
-					end_wars = no
+				if = {
+					limit = { has_game_rule = { rule = DELETE_MINORS option = yes } }
+					annex_country = {
+					    target = IRQ
+					    transfer_troops = yes
+					}
+					annex_country = {
+					    target = SYR
+					    transfer_troops = yes
+					}
+				} else = {
+					puppet = {
+						target = IRQ
+						end_wars = no
+					}
+					puppet = {
+						target = SYR
+						end_wars = no
+					}
 				}
-				puppet = {
-					target = SYR
-					end_wars = no
-				}
-				#puppet = LEB
-				KUW = { remove_resource_rights = 291 }
-				KUW = { remove_resource_rights = 676 }
+
+				ENG = { remove_resource_rights = 291 }
+				ENG = { remove_resource_rights = 676 }
 			}
 		}
 	}
@@ -1403,7 +1415,7 @@ operations = {
 			original_tag = GER
 		}
 		Visible = {
-			is_in_faction_with = IRQ
+			controls_state = 291
 		}
 		available = {
 			has_war_with = ENG

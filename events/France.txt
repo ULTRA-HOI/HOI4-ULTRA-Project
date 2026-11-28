@@ -2057,11 +2057,19 @@ country_event = { #transfer french central africa
 		days = 1
 	}
 	option = {
-		772 = { transfer_state_to = ENG }
-		773 = { transfer_state_to = ENG }
-		660 = { transfer_state_to = ENG }
-		774 = { transfer_state_to = ENG }
-		775 = { transfer_state_to = ENG }
+		every_state = {
+			limit = {
+				is_controlled_by = VIC
+				OR = {
+					state = 772
+					state = 773
+					state = 660
+					state = 774
+					state = 775
+				}
+			}
+			transfer_state_to = ENG
+		}
 	}
 }
 
@@ -2078,7 +2086,10 @@ country_event = { #transfer gabon
 		days = 1
 	}
 	option = {
-		539 = { transfer_state_to = ENG }
+		if = {
+			limit = { 539 = { is_controlled_by = VIC } }
+			539 = { transfer_state_to = ENG }
+		}
 	}
 }
 
@@ -2095,9 +2106,57 @@ country_event = { #transfer syria
 		days = 1
 	}
 	option = {
-		554 = { transfer_state_to = ENG }
-		553 = { transfer_state_to = ENG }
-		680 = { transfer_state_to = ENG }
-		677 = { transfer_state_to = ENG }
+		every_state = {
+			limit = {
+				is_controlled_by = VIC
+				OR = {
+					state = 554
+					state = 553
+					state = 680
+					state = 677
+				}
+			}
+			transfer_state_to = ENG
+		}
+	}
+}
+
+country_event = { #transfer comoros
+	id = france.315
+	hidden = yes
+	trigger = {
+		has_game_rule = { rule = DELETE_MINORS option = yes }
+		date > 1942.9.24
+		country_exists = VIC
+	}
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		if = {
+			limit = { 708 = { is_controlled_by = VIC } }
+			708 = { transfer_state_to = ENG }
+		}
+	}
+}
+
+country_event = { #transfer madagascar
+	id = france.316
+	hidden = yes
+	trigger = {
+		has_game_rule = { rule = DELETE_MINORS option = yes }
+		date > 1942.11.5
+		country_exists = VIC
+	}
+	fire_only_once = yes
+	mean_time_to_happen = {
+		days = 1
+	}
+	option = {
+		if = {
+			limit = { 543 = { is_controlled_by = VIC } }
+			543 = { transfer_state_to = ENG }
+		}
 	}
 }
