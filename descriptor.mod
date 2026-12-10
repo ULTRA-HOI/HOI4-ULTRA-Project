@@ -1,5 +1,5 @@
 name="Ultra Historical Mod"
-version="0.19.4"
+version="0.19.5"
 tags={
 	"Map"
 	"Historical"
@@ -25,5 +25,5 @@ replace_path="common/peace_conference/cost_modifiers"
 replace_path="events"
 replace_path="tests"
 picture="ultra.jpg"
-supported_version="1.19.4.*"
+supported_version="1.20.1.*"
 remote_file_id="1516163124"

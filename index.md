@@ -1,6 +1,93 @@
 # Changelog
 
+# 0.19.5
+
+## Updates 
+- 1.20.1 Compatibility
+
+## Balance 
+- China air superiority genius replaced with interception specialist
+- Various tank stat fixes
+	- Valentines, Daimler AC, USA heavy assault guns
+- Nerfed overtuned compliance gain modifiers
+	- Modifier from German and Japanese propagandas decreased by 10x
+	- Modifier from spy mission nerfed 3x
+- China army corruption made worse
+- China & Japan Industry Changes
+	- Japan starts with 20 more mils
+	- Japan can do mil focus prewar
+	- China starts with 3 less mils and 2 existing mils moved to Nanjing
+- Removed German Naval Range advisor
+- Increased range for surface ships
+	- Does not include the limit per hull level yet
+- MP buff to US air force focus
+- Added roads in Malaysia and Siam
+- Reduced Field Gun CP cost
+	- CP cost roughly halved, Equipment cost doubled, duration doubled for all except Siege Guns
+- Nerfed Ostwall
+- Added roads to the Balkans and Norway
+- Removed Mil construction speed buff from faction goals
+- Added more Canadian generals
+- Mech Nerf
+	- Mech Def/Brk nerfed by 67%, Bren/Universal Carriers nerfed even further
+- Reworked Canadian IC bonuses
+	- Canada loses a 25% mech bonus and gains a bonus for air and tanks
+- Increased Japanese and CW Destroyer  Speed
+- Removed Enrique Lister from the soviets
+- Buffed Allied Naval bombers
+- Nerfed Italian Naval Bombing
+- Made early game Italian Fighters more viable
+- Buffed range on UK Carrier Torpedo Bombers
+- Adjusted the Swordfish to be a more IC efficient option than the Shark
+- Canada gets Anti Submarine Training School
+- Adjusted IC cost on German and Italian CV aircraft
+- Soviets get AT rifle and AT grenade researched from Desperate Measures
+- Nerfed Spanish Coastal forts
+- Buffed Convoy attack and AA
+- Nerfed Baltic, Swiss and Spanish military production
+- Italian focuses nerfed but cost less focus time
+- Tora Tora Tora buff
+	- +15% attack and defence againast allies for 180 days
+- Increased Allied Intel Factor
+	- Allied intel factor now 1.0, so countries in the same faction now share 100% of their intel.
+- Made US Naval invasion decisions repeatable
+
+## Historical Balance 
+- Royal Oak Decision Now Guarantees Sinking
+	- Was the only RNG based decision
+	- Updated to be guaranteed like other sinking decisions
+- Added an event for the sinking of Blucher
+- Added UK Minelayer conversions
+- Added historical Repair Ship Conversions
+- Carrier Fixes + CVE Buff
+	- Carrier deck size increment changed to 18 from 6 to match carrier wing size
+	- CV MIO buffs updated to match
+	- Carrier air search group replaced with carrier ASW group - sub detection value greatly increased so that 1 CVE approx. doubles sub detection of 10 DDE flotilla
+- Convoys of the Allied minors now join the UK merchant fleet
+- Added Forts on the Japanese Treaty Port
+- Train Cost Reductions Adjustments
+	- Reduced maximum reduction for train cost to -10%
+	- Removed train cost reduction from Soviets
+	- Added train cost reduction to Germany MIO
+- Added Aircraft Carrier Conversions to Italy, Japan, UK and USA
+
+## Fixes 
+- Refinery opening/closing logic improvements
+	- Duplicating refineries also fixed
+- Finland now gets at grenades from the Molotov cocktails focus
+- Increased Screening and Submarine MIO Capacity
+- Tank stat fixes
+	- Semovente da 90/53 changed to heavy TD
+	- Nashorn changed to correct unit size
+- Japan historical submarine design fix
+- Prevent Home Guard Event From Repeated Firing
+- Hungary AI no longer declares war on germany
+- Case Anton decision now automatically calls Italy into the war with Vichy
+- Raw resources consumed in refineries now accounted for in labour calculations
+- Fixed Croatian uprising
+
 # 0.19.4
+
 ## Updates 
 - 1.19.3 Compatibility
 ## Balance 
